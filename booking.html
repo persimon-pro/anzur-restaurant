@@ -2002,6 +2002,10 @@
             </div>
           </div>
 
+          <div id="prepaymentNotice" style="margin-bottom:1rem; padding:0.75rem 0.9rem; background:rgba(212,175,55,0.07); border:1px solid rgba(212,175,55,0.28); border-radius:6px; font-size:0.8rem; color:#f7df94; line-height:1.45;">
+            ⚠️ <strong>Важно:</strong> бронирование невозможно без подтверждения менеджером и внесения предоплаты.
+          </div>
+
           <div id="sidebarWeekendNotice" style="display:none; margin-bottom:1rem; padding:0.9rem; background:rgba(212,175,55,0.08); border:1px solid rgba(212,175,55,0.3); border-radius:6px; font-size:0.82rem; color:#f7df94; text-align:center; line-height:1.4;">
             🔒 <strong>В пятницу и субботу онлайн-бронь закрыта.</strong><br/>
             Резерв столиков и VIP-кабин принимается только администратором по телефону или WhatsApp.
@@ -2243,7 +2247,8 @@
         weekendCall: 'Позвонить администратору',
         weekendToast: '🎭 В пятницу и субботу действует шоу-программа. Онлайн-бронь закрыта. Звоните: +992 91 791 79 17',
         weekendBtnDisabled: '🔒 Бронь закрыта (только по звонку)',
-        terraceSeasonToast: '🌿 Летняя терраса закрыта на зимний период до 1 мая. Пожалуйста, выберите стол в главном зале (1-й или 2-й ярус) или VIP-кабину.'
+        terraceSeasonToast: '🌿 Летняя терраса закрыта на зимний период до 1 мая. Пожалуйста, выберите стол в главном зале (1-й или 2-й ярус) или VIP-кабину.',
+        prepaymentNotice: '⚠️ <strong>Важно:</strong> бронирование невозможно без подтверждения менеджером и внесения предоплаты.'
       },
       tj: {
         title: 'Нақшаи интерактивии <em>мизҳо</em>',
@@ -2272,7 +2277,8 @@
         weekendCall: 'Тамос бо маъмурият',
         weekendToast: '🎭 Рӯзҳои ҷумъа ва шанбе фармоиши онлайн баста аст. Тамос: +992 91 791 79 17',
         weekendBtnDisabled: '🔒 Брон бастааст (бо занг)',
-        terraceSeasonToast: '🌿 Террасаи тобистона то 1 май баста аст. Лутфан мизро дар толор ё ҳуҷраи VIP интихоб намоед.'
+        terraceSeasonToast: '🌿 Террасаи тобистона то 1 май баста аст. Лутфан мизро дар толор ё ҳуҷраи VIP интихоб намоед.',
+        prepaymentNotice: '⚠️ <strong>Муҳим:</strong> брони миз бе тасдиқи мудир ва пардохти пешпардохт (предоплата) ғайриимкон аст.'
       },
       en: {
         title: 'Interactive <em>Table Floor Plan</em>',
@@ -2301,7 +2307,8 @@
         weekendCall: 'Call the Manager',
         weekendToast: '🎭 Online booking is closed on Friday & Saturday. Call: +992 91 791 79 17',
         weekendBtnDisabled: '🔒 Booking Closed (Call Only)',
-        terraceSeasonToast: '🌿 The summer terrace is closed for the winter season until May 1. Please choose an indoor table or a VIP suite.'
+        terraceSeasonToast: '🌿 The summer terrace is closed for the winter season until May 1. Please choose an indoor table or a VIP suite.',
+        prepaymentNotice: '⚠️ <strong>Important:</strong> reservation is not possible without manager confirmation and prepayment.'
       }
     };
 
@@ -2315,6 +2322,7 @@
       });
 
       const dict = BOOKING_I18N[lang];
+      const elPrep = document.getElementById('prepaymentNotice'); if (elPrep && dict.prepaymentNotice) elPrep.innerHTML = dict.prepaymentNotice;
       const elTitle = document.getElementById('i18n-title'); if (elTitle) elTitle.innerHTML = dict.title;
       const elDate = document.getElementById('i18n-date-lbl'); if (elDate) elDate.textContent = dict.dateLbl;
       const elTime = document.getElementById('i18n-time-lbl'); if (elTime) elTime.textContent = dict.timeLbl;
@@ -2796,8 +2804,8 @@
         `<b>${tableLabel}</b><br>` +
         `Дата и время: <b>${dateStr} в ${timeStr}</b><br>` +
         `Гость: <b>${name}</b> (+${phone})<br><br>` +
-        `<span style="color:#d4af37; font-weight:600;">🛎️ Ваша заявка успешно передана менеджеру!</span><br>` +
-        `<span style="font-size:0.85rem; color:#aaa; line-height:1.5; display:inline-block; margin-top:6px;">Стол закрепляется на сайте после подтверждения администратором. Мы свяжемся с вами по телефону или в WhatsApp в течение нескольких минут.</span>`;
+        `<span style="color:#d4af37; font-weight:600;">🛎️ Ваша заявка передана менеджеру!</span><br>` +
+        `<span style="font-size:0.85rem; color:#f7df94; line-height:1.5; display:inline-block; margin-top:6px;">⚠️ <b>Обратите внимание:</b> бронирование невозможно без подтверждения менеджером и внесения предоплаты. Администратор свяжется с вами в ближайшее время.</span>`;
 
       document.getElementById('successWaBtn').href = `https://wa.me/992917917917?text=${waText}`;
       openModal('successModal');
