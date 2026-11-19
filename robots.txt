@@ -2,6 +2,9 @@ User-agent: *
 Allow: /
 Disallow: /backups/
 Disallow: /index.backup-v1.html
+Disallow: /variant*
+Disallow: /test-hero*
+Disallow: /animation-*
 Disallow: /review
 Disallow: /otzyv
 
