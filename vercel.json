@@ -3,6 +3,9 @@
   "trailingSlash": false,
   "rewrites": [
     { "source": "/booking", "destination": "/booking.html" },
+    { "source": "/karaoke", "destination": "/karaoke.html" },
+    { "source": "/banquet", "destination": "/banquet.html" },
+    { "source": "/live-music", "destination": "/live-music.html" },
     { "source": "/review", "destination": "/review.html" },
     { "source": "/otzyv", "destination": "/review.html" }
   ],
